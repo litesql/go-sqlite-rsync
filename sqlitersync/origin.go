@@ -7,8 +7,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite-rsync/hash"
+	"github.com/litesql/go-sqlite-rsync/wire"
 )
 
 // checkHashSQL verifies one received single-page hash: 1 when the
@@ -97,7 +97,7 @@ func originSide(s *rsync) (err error) {
 	if statErr != nil {
 		return s.w.WriteError(s.errMsgByte(), "cannot open origin %q: %s", s.originPath, statErr)
 	}
-	s.db, err = sql.Open("sqlite", s.originPath)
+	s.db, err = sql.Open("sqlite-hctree", s.originPath)
 	if err != nil {
 		return s.w.WriteError(s.errMsgByte(), "cannot open origin %q: %s", s.originPath, err)
 	}
@@ -414,11 +414,11 @@ func originSide(s *rsync) (err error) {
 						return s.w.WriteError(s.errMsgByte(), "SQL statement [%s] failed: %s", pageDataSQL, readErr)
 					}
 					// C counts the page even when its writes fail: the
-				// write primitives are void, and the loop aborts on
-				// nWrErr only at the next iteration
-				// (sqlite3_rsync.c L1572-1581).
-				s.pageUpdates++
-				readErr = s.w.WriteByte(wire.OriginPage)
+					// write primitives are void, and the loop aborts on
+					// nWrErr only at the next iteration
+					// (sqlite3_rsync.c L1572-1581).
+					s.pageUpdates++
+					readErr = s.w.WriteByte(wire.OriginPage)
 					if readErr != nil {
 						return readErr
 					}

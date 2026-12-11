@@ -14,15 +14,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite-rsync/hash"
+	"github.com/litesql/go-sqlite-rsync/wire"
 )
 
 // dbPageInfo opens a database file and returns its page size and page
 // count.
 func dbPageInfo(t *testing.T, path string) (pageSize int, pageCount uint32) {
 	t.Helper()
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", path, err)
 	}
@@ -95,7 +95,7 @@ var fixtureBlob = bytes.Repeat([]byte{0x5a}, 4000)
 // leaf page and nothing else.
 func createFixtureDB(t *testing.T, path string, n int) {
 	t.Helper()
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", path, err)
 	}
@@ -140,7 +140,7 @@ func createFixtureDB(t *testing.T, path string, n int) {
 // differs, so pages cross the wire.
 func alterReplicaTableContents(t *testing.T, path string) {
 	t.Helper()
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", path, err)
 	}
@@ -253,7 +253,7 @@ func newReplicaIsWal(t *testing.T, dir string) *scenario {
 	createFixtureDB(t, originPath, 50)
 	replicaPath := filepath.Join(dir, "replica.db")
 	createFixtureDB(t, replicaPath, 50)
-	db, err := sql.Open("sqlite", replicaPath)
+	db, err := sql.Open("sqlite-hctree", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", replicaPath, err)
 	}
@@ -310,7 +310,7 @@ func replicaAgghash(t *testing.T, path string) []byte {
 	if err != nil {
 		t.Fatalf("hash.Register: %v", err)
 	}
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", path, err)
 	}
@@ -349,7 +349,7 @@ func (r result) assertReplicaAgghashSame() {
 // PRAGMA integrity_check.
 func (r result) assertIntegrity() {
 	r.t.Helper()
-	db, err := sql.Open("sqlite", r.scenario.replica)
+	db, err := sql.Open("sqlite-hctree", r.scenario.replica)
 	if err != nil {
 		r.t.Fatalf("sql.Open(%q): %v", r.scenario.replica, err)
 	}
@@ -370,7 +370,7 @@ func (r result) assertIntegrity() {
 // mode: the sync must preserve the replica's journal mode.
 func (r result) assertWalMode() {
 	r.t.Helper()
-	db, err := sql.Open("sqlite", r.scenario.replica)
+	db, err := sql.Open("sqlite-hctree", r.scenario.replica)
 	if err != nil {
 		r.t.Fatalf("sql.Open(%q): %v", r.scenario.replica, err)
 	}
@@ -392,7 +392,7 @@ func (r result) assertWalMode() {
 // write-version fix that keeps the replica in WAL mode.
 func (r result) assertPage1VersionsWal() {
 	r.t.Helper()
-	db, err := sql.Open("sqlite", r.scenario.replica)
+	db, err := sql.Open("sqlite-hctree", r.scenario.replica)
 	if err != nil {
 		r.t.Fatalf("sql.Open(%q): %v", r.scenario.replica, err)
 	}
@@ -416,14 +416,14 @@ func (r result) assertPage1VersionsWal() {
 // the rows are the same exactly when the counts are.
 func (r result) assertRowsSame() {
 	r.t.Helper()
-	replicaDB, err := sql.Open("sqlite", r.scenario.replica)
+	replicaDB, err := sql.Open("sqlite-hctree", r.scenario.replica)
 	if err != nil {
 		r.t.Fatalf("sql.Open(%q): %v", r.scenario.replica, err)
 	}
 	defer func() {
 		_ = replicaDB.Close()
 	}()
-	originDB, err := sql.Open("sqlite", r.scenario.origin)
+	originDB, err := sql.Open("sqlite-hctree", r.scenario.origin)
 	if err != nil {
 		r.t.Fatalf("sql.Open(%q): %v", r.scenario.origin, err)
 	}

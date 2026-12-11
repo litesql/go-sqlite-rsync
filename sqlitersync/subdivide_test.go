@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite-rsync/hash"
+	"github.com/litesql/go-sqlite-rsync/wire"
 )
 
 // TestSubdivideHashRange pins the chunk boundaries of
@@ -292,7 +292,7 @@ func openTestReplica(t *testing.T, replicaPath string) *rsync {
 	if err != nil {
 		t.Fatalf("hash.Register() = %v", err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := sql.Open("sqlite-hctree", ":memory:")
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}

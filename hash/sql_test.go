@@ -19,7 +19,7 @@ func mustOpenMemory(t *testing.T) *sql.DB {
 	if err != nil {
 		t.Fatalf("Register() = %v", err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := sql.Open("sqlite-hctree", ":memory:")
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}

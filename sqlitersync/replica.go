@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite-rsync/hash"
+	"github.com/litesql/go-sqlite-rsync/wire"
 )
 
 // insertPageSQL writes one page into the attached replica database.
@@ -141,7 +141,7 @@ func replicaSide(s *rsync) (err error) {
 
 			// Open the in-memory database and attach the replica
 			// file (C L1814-1823).
-			s.db, readErr = sql.Open("sqlite", ":memory:")
+			s.db, readErr = sql.Open("sqlite-hctree", ":memory:")
 			if readErr != nil {
 				return s.w.WriteError(wire.ReplicaError, "cannot open in-memory database: %s", readErr)
 			}

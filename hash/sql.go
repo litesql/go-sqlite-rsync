@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"modernc.org/sqlite"
+	"github.com/litesql/sqlite"
 )
 
 // ---------------------------------------------------------------------

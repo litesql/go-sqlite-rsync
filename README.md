@@ -1,11 +1,11 @@
 # go-sqlite-rsync
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/caasmo/go-sqlite-rsync)](https://pkg.go.dev/github.com/caasmo/go-sqlite-rsync)
-[![Test](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml/badge.svg)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml)
-[![golangci-lint](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/golangci-lint.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/coverage.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml)
-[![sloc](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sloc.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/sloc.yml)
-[![deps](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/deps.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/dependencies.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/litesql/go-sqlite-rsync)](https://pkg.go.dev/github.com/litesql/go-sqlite-rsync)
+[![Test](https://github.com/litesql/go-sqlite-rsync/actions/workflows/test.yml/badge.svg)](https://github.com/litesql/go-sqlite-rsync/actions/workflows/test.yml)
+[![golangci-lint](https://github.com/litesql/go-sqlite-rsync/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/litesql/go-sqlite-rsync/actions/workflows/golangci-lint.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/coverage.json)](https://github.com/litesql/go-sqlite-rsync/actions/workflows/test.yml)
+[![sloc](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sloc.json)](https://github.com/litesql/go-sqlite-rsync/actions/workflows/sloc.yml)
+[![deps](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/deps.json)](https://github.com/litesql/go-sqlite-rsync/actions/workflows/dependencies.yml)
 [![port spec](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sqlite3_rsync.json)](https://sqlite.org/rsync.html)
 [![GitHub Release](https://img.shields.io/github/v/release/caasmo/go-sqlite-rsync?style=flat)]()
 [![Built Go](https://img.shields.io/badge/built_with-Go-00ADD8.svg?style=flat)]()
@@ -28,7 +28,7 @@
 A sync is two calls, one for each side of the protocol, and both block until the sync ends:
 
 ```go
-import "github.com/caasmo/go-sqlite-rsync/sqlitersync"
+import "github.com/litesql/go-sqlite-rsync/sqlitersync"
 
 origin, replica := net.Pipe() // any io.ReadWriter works
 go sqlitersync.Origin(ctx, origin, "origin.db", nil)
@@ -39,10 +39,10 @@ stats, err := sqlitersync.Replica(ctx, replica, "replica.db", nil)
 
 ## Examples
 
-The [restinpieces-backup](https://github.com/caasmo/restinpieces-backup) repo ships an always-on daemon for each role:
+The [restinpieces-backup](https://github.com/litesql/restinpieces-backup) repo ships an always-on daemon for each role:
 
-- [`cmd/sqlite-rsync/origin/daemon`](https://github.com/caasmo/restinpieces-backup/tree/master/cmd/sqlite-rsync/origin/daemon) - the origin daemon: listens on loopback, serves the databases named in its TOML config via `Origin`.
-- [`cmd/sqlite-rsync/replica/daemon`](https://github.com/caasmo/restinpieces-backup/tree/master/cmd/sqlite-rsync/replica/daemon) - the replica daemon: dials the origin on a fixed interval and syncs via `Replica`, over SSH by default or directly with `-l`.
+- [`cmd/sqlite-rsync/origin/daemon`](https://github.com/litesql/restinpieces-backup/tree/master/cmd/sqlite-rsync/origin/daemon) - the origin daemon: listens on loopback, serves the databases named in its TOML config via `Origin`.
+- [`cmd/sqlite-rsync/replica/daemon`](https://github.com/litesql/restinpieces-backup/tree/master/cmd/sqlite-rsync/replica/daemon) - the replica daemon: dials the origin on a fixed interval and syncs via `Replica`, over SSH by default or directly with `-l`.
 
 ```bash
 # build from the restinpieces-backup repo

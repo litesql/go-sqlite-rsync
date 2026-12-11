@@ -17,7 +17,7 @@
 // its pages and sends the hashes to the origin; the origin compares
 // them with its own pages and sends back only the pages that do not
 // match. The replica side opens a scratch SQLite connection that
-// lives in memory (sql.Open("sqlite", ":memory:")), then attaches the
+// lives in memory (sql.Open("sqlite-hctree", ":memory:")), then attaches the
 // actual replica file to it with ATTACH 'replica.db' AS 'replica'.
 // From then on, the connection has two databases: the empty in-memory
 // main, used for bookkeeping like the sendHash table and the
