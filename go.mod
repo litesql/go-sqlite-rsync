@@ -2,7 +2,7 @@ module github.com/litesql/go-sqlite-rsync
 
 go 1.26.0
 
-require github.com/litesql/sqlite v0.0.1
+require github.com/litesql/sqlite v0.0.3
 
 require (
 	github.com/dustin/go-humanize v1.1.0 // indirect
